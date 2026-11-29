@@ -3,6 +3,8 @@
 Map of the knowledge base. The researcher keeps this current as notes are added.
 
 ## Coding agents
+- [[context-files]] — what a CLAUDE.md/AGENTS.md should hold (arXiv 2602.11988):
+  non-standard conventions yes, overviews/general doctrine no; cost >20%
 - [[tool-use-loop]] — the hand-written Messages API tool loop + gotchas
 - [[streaming-tool-use]] — the streaming sibling: SSE event flow
   (`message_start`/`content_block_start`/`_delta`/`_stop`/`message_delta`/
