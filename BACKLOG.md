@@ -322,7 +322,7 @@ Both are small; a builder can reasonably take them in one cycle.
   Offline tests: a builder that tries to read the held-out path is denied, and
   a build that passes its own tests but fails the held-out one does not reach
   review.
-- [ ] Trim `CLAUDE.md` to the conventions agents would not otherwise follow.
+- [building] Trim `CLAUDE.md` to the conventions agents would not otherwise follow.
   Every phase loads it, and most of it is general engineering doctrine that
   `~/.claude/CLAUDE.md` already carries (survey claim 7: general context files
   added >20% cost and did not raise task success; explicit non-standard

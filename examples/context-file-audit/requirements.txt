@@ -1,0 +1,5 @@
+# Only needed for --count-tokens (with ANTHROPIC_API_KEY set).
+# The audit itself and the self-test (python3 test_audit.py) use only the stdlib.
+# messages.count_tokens(model=, messages=) -> .input_tokens verified against
+# 2.14.0 on 2026-11-29.
+anthropic>=2.0.0,<3
