@@ -1,8 +1,8 @@
 # Spec: `nightloop digest`, a read-only morning page for the night loop
 
-Status: **draft v2, awaiting owner review** (2026-11-30). Milestones 14-18 in
-`../PLAN.md` build this. They stay `blocked` until the owner approves this
-file, and no cycle may build against it before then.
+Status: **v2, approved by the owner on 2026-11-30.** Milestones 14-18 in
+`../PLAN.md` build this. m14-17 are open to cycles. m18 is written by the
+owner by hand.
 
 v2 narrows v1 (2026-11-27). v1 also covered the status of every repo the
 owner has: dirty trees, stale branches, CI, test runs. Existing tools already
@@ -273,16 +273,19 @@ class OutputSink(Protocol):
 #   exit codes added to cli/exit_codes.py: DIGEST_PARTIAL = 3
 ```
 
-## Open questions for the owner
+## Owner decisions (2026-11-30)
 
-1. **Can a headless run publish the page as a claude.ai Artifact?** This is
-   unverified. Milestone 17 starts with a spike that answers it. If it
-   can't, the page stays a local file, and the existing morning alert
-   (PR #74) links `latest.html`.
-2. **When should the digest run?** Suggested: 07:30 local. That is after
-   the 02:00 run, out of the 9am-5pm window, and staggered from the night
-   job.
-3. **Is `keep_branches` right?** It holds the two branches you chose to
-   keep on 2026-11-24 (`09-05` MCP resources, `09-16` Cargo.toml scan).
-4. **Should the `RUN_FAILED` patterns be a constant in code** (recommended,
-   with each one pinned by a fixture) or live in the config?
+The four open questions were resolved as recommended:
+
+1. **Artifact publishing.** m17 starts with a spike on whether a headless
+   run can publish the page as a claude.ai Artifact. If it can't, the page
+   stays a local file and the existing morning alert (PR #74) links
+   `latest.html`. Either outcome is acceptable.
+2. **Schedule.** The digest runs at 07:30 local: after the 02:00 night
+   run, outside 9am-5pm, and staggered from the night job.
+3. **`keep_branches`.** The two branches the owner kept on 2026-11-24 are
+   listed (`09-05` MCP resources, `09-16` Cargo.toml scan). Any other
+   unshipped branch is reported.
+4. **`RUN_FAILED` patterns.** They are a named constant in code, and each
+   pattern is pinned by a fixture that holds a real log line. They are not
+   in the config.

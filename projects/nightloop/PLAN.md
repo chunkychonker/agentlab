@@ -88,21 +88,21 @@ log). Status values: `not-started` / `in-progress` / `blocked: <reason>` /
     explains each gate and the incident that motivated it.
 13. [blocked: needs a human to choose and authorise the repo] Adopt on a
     second repo and record the first week's metrics.
-14. [blocked: awaiting owner review of specs/digest.md] Digest core:
+14. [not-started] Digest core:
     `nightloop/digest/` values, config loader, `assess` (the findings
     table), the I1 argv allowlist, and the deterministic HTML/JSON
     renderer. Pure; tests drive it with hand-built snapshots. Covers
     A6 and A8 (via snapshots), A11's guard half, A12.
-15. [blocked: awaiting owner review of specs/digest.md] Digest parsers:
+15. [not-started] Digest parsers:
     `parse_night`, `parse_pauses`, `parse_queue` and `parse_launchd`,
     all pure over text. Fixtures are copies of real runner output (the
     2026-11-27 and 2026-11-29 run logs, `metrics.jsonl` rows, `pauses`,
     today's `PLAN.md`). Covers A2-A5, A7.
-16. [blocked: awaiting owner review of specs/digest.md] Digest edge
+16. [not-started] Digest edge
     probes: `gh_probe.py`, `launchd_probe.py` and `files_probe.py`
     behind the allowlist. Tests use a fake `gh` and a fake `launchctl`.
     Covers A9, A11's recording half.
-17. [blocked: awaiting owner review of specs/digest.md] Digest output and
+17. [not-started] Digest output and
     CLI: start with a spike on whether a headless run can publish a
     claude.ai Artifact, and record the answer in the decisions log. Then
     build `FileSink`, `nightloop digest` with `--dry-run`, and a launchd
@@ -641,12 +641,18 @@ contradict an entry here without adding one.
   (e) The nightly job was paused (booted out and disabled) the same day,
   so it stops building `examples/` increments in demo mode. It resumes
   once this spec is approved and the branch has merged.
+  (f) Approved by the owner the same day, with the four open questions
+  resolved as recommended (spec section "Owner decisions"): an Artifact
+  spike with a local-file fallback, a 07:30 run, the two kept branches,
+  and failure patterns as a code constant pinned by fixtures. m14-17 move
+  to `not-started`.
 
 ## Current state
 
-2026-11-30: digest spec redrafted as v2 (see the 2026-11-30 decisions
-entry). It is still awaiting owner review, so milestones 14-18 stay
-blocked. The nightly job is paused until then.
+2026-11-30: digest spec redrafted as v2 and approved by the owner the same
+day (see the 2026-11-30 decisions entry). m14-17 are `not-started` and
+open to cycles, in order. m18 stays the owner's. The nightly job is paused
+until this change merges.
 
 2026-11-27: planning change only, no code. Milestones 14-18 (digest) were
 added, all blocked pending owner review of `specs/digest.md`, and 7c is now
