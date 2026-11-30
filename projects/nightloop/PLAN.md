@@ -16,9 +16,10 @@ In scope: a Python CLI and library (config, gates, phase runner, cycle
 orchestrator, claim tracking), a Claude Code plugin with the phase agents and
 publish-guard hook, schedulers for launchd and GitHub Actions, a reviewer
 benchmark with a published catch rate, docs, and adoption on one repo other
-than agentlab. Added 2026-11-27: `nightloop digest`, a read-only nightly
-morning page across the owner's repos (milestones 14-18, spec in
-`specs/digest.md`).
+than agentlab. Added 2026-11-27: `nightloop digest`, a read-only morning
+page (milestones 14-18, spec in `specs/digest.md`). Narrowed 2026-11-30 to
+the night loop's own health: last night's run, whether tonight will work,
+and what is waiting on the owner.
 
 Out of scope: replacing agentlab's live `.pipeline/` (it keeps running on bash
 until nightloop has proved itself, and that switch is a separate human
@@ -91,25 +92,29 @@ log). Status values: `not-started` / `in-progress` / `blocked: <reason>` /
     `nightloop/digest/` values, config loader, `assess` (the findings
     table), the I1 argv allowlist, and the deterministic HTML/JSON
     renderer. Pure; tests drive it with hand-built snapshots. Covers
-    A2-A3 (via snapshots), A6's guard half, A10.
-15. [blocked: awaiting owner review of specs/digest.md] Digest GitHub
-    probe and night status: `gh_probe.py` behind the allowlist, and
-    `parse_night_status` over agentlab's runner log and metrics. Tests
-    use a fake `gh` and fixture logs. Covers A4, A8.
-16. [blocked: awaiting owner review of specs/digest.md] Digest summary:
-    `gate_summary` (invariant I3) and the `claude -p` adapter with no
-    tools. No test calls a real model. Covers A9, A11.
+    A6 and A8 (via snapshots), A11's guard half, A12.
+15. [blocked: awaiting owner review of specs/digest.md] Digest parsers:
+    `parse_night`, `parse_pauses`, `parse_queue` and `parse_launchd`,
+    all pure over text. Fixtures are copies of real runner output (the
+    2026-11-27 and 2026-11-29 run logs, `metrics.jsonl` rows, `pauses`,
+    today's `PLAN.md`). Covers A2-A5, A7.
+16. [blocked: awaiting owner review of specs/digest.md] Digest edge
+    probes: `gh_probe.py`, `launchd_probe.py` and `files_probe.py`
+    behind the allowlist. Tests use a fake `gh` and a fake `launchctl`.
+    Covers A9, A11's recording half.
 17. [blocked: awaiting owner review of specs/digest.md] Digest output and
     CLI: start with a spike on whether a headless run can publish a
     claude.ai Artifact, and record the answer in the decisions log. Then
-    build `FileSink`, `test_probe.py`, `nightloop digest` with
-    `--dry-run`/`--no-summary`, and a launchd entry staggered from the
-    night run. Until m18 lands, the CLI exits 2 with "git probe not built
-    yet". Covers A1, A5, A7.
+    build `FileSink`, `nightloop digest` with `--dry-run`, and a launchd
+    entry staggered from the night run. Until m18 lands, the checkout
+    section shows `PROBE_ERROR: git probe not built yet` and the CLI
+    exits 3. Covers A1, A10.
 18. [blocked: hand-written by the owner, never by a cycle] Digest git
     probe: `git_probe.py`, which turns the allowlisted read-only `git`
-    calls into a `GitState`. Covers A2-A3 against real fixture repos. The
-    owner writes it; a cycle may review it but must not write it.
+    calls on the loop's checkout into a `CheckoutState` (modified tracked
+    files, `cycle/*-unshipped-*` branches). Covers A6 and A8 against real
+    fixture repos. The owner writes it; a cycle may review it but must
+    not write it.
 
 ## Decisions log
 
@@ -618,8 +623,30 @@ contradict an entry here without adding one.
   same change. No more `examples/` increments are wanted. While every
   milestone is blocked, the researcher stops as its project-mode step 2
   says.
+- 2026-11-30 (owner, interactive session): narrowed the digest spec to v2.
+  (a) Why: a check of existing tools found that the multi-repo half of v1
+  is already done. `devpulse` covers dirty trees, stale repos and CI
+  across a directory, and `git-muster` and `gitwell` cover branch reports.
+  No tool was found that reports an unattended agent loop's health. v2
+  keeps only that part. Each of its findings maps to a failure that went
+  unnoticed for one night or more (see spec section 1).
+  (b) Dropped: the model summary (old I3 and m16), opt-in test commands,
+  and per-repo status for repos other than the loop's checkout. v2 makes
+  zero model calls.
+  (c) m16 is now the edge probes, and m15 the pure parsers. m18 stays
+  owner-written, now scoped to the loop's checkout only.
+  (d) v1 reads agentlab's runner layout (`logs/`, `.pipeline/`). Reading
+  nightloop's own run format waits until the live runner switches to
+  nightloop.
+  (e) The nightly job was paused (booted out and disabled) the same day,
+  so it stops building `examples/` increments in demo mode. It resumes
+  once this spec is approved and the branch has merged.
 
 ## Current state
+
+2026-11-30: digest spec redrafted as v2 (see the 2026-11-30 decisions
+entry). It is still awaiting owner review, so milestones 14-18 stay
+blocked. The nightly job is paused until then.
 
 2026-11-27: planning change only, no code. Milestones 14-18 (digest) were
 added, all blocked pending owner review of `specs/digest.md`, and 7c is now
