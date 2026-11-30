@@ -363,7 +363,7 @@ Both are small; a builder can reasonably take them in one cycle.
 - [done #72] Programmatic tool calling loop: `examples/programmatic-tool-loop/` -- hand-written loop that pauses/resumes on caller-tagged `tool_use`, tool_result-only replies, container threading, per-tool timeout. Filed by the researcher 2026-11-05 (no plain `[ ]` feature item left). See `research/2026-11-05-programmatic-tool-calling-loop.md`.
 
 ## Server tools (filed 2026-11-30)
-- [building] Web fetch tool: URL provenance and typed fetch outcomes. Filed by the researcher
+- [done #113] Web fetch tool: URL provenance and typed fetch outcomes. Filed by the researcher
   because the only plain `[ ]` feature items are stranded on unshipped branches. Increment:
   `examples/web-fetch-url-provenance/` -- tool-definition builder/validator, pure local model of
   the "URL must already be in context" rule, and a parser turning 200-with-error results into
