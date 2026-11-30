@@ -13,3 +13,4 @@
 # Parsed by pipeline_date_paused in .pipeline/pipeline_health.sh.
 
 2026-10-02 2026-10-11  # paused "for a few nights" by hand; resumed 2026-10-11
+2026-11-30 2099-12-31  # paused until the digest v2 spec is approved; tighten END on resume
