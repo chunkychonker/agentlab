@@ -1,0 +1,2 @@
+# Only run_live.py needs this. The offline tests (run_tests.py) are stdlib only.
+anthropic==2.6.0
