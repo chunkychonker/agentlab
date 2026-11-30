@@ -484,6 +484,10 @@ Full detail is in the dated `logs/lab-health-*.log` for that date.
 - [ ] fix (health 2026-11-23): run-2026-11-17_020001 — shipped 0/1, cycle 1 research phase hit "You've hit your 5-hour limit · resets 3:20am (America/Chicago)" and exited non-zero
 - [ ] fix (health 2026-11-23): run-2026-11-20_020005 — shipped 0/1, review PASS and PR #104 opened, but auto-merge left it open: "CI is RED, and only GREEN auto-merges"
 - [ ] fix (health 2026-11-23): run-2026-11-17_020001 phase 'cycle 1/1: research' exited non-zero — usage limit message (single occurrence in window)
+- [ ] fix (health 2026-11-30): run-2026-11-26_020005 — USAGE LIMIT at the auth probe (resets 2:20am (America/Chicago) · out of usage credits) — no phase would get further. Aborting.
+- [ ] fix (health 2026-11-30): run-2026-11-27_020004 — shipped 0/1, cycle 1 clean VERDICT: FAIL (spec criterion 9 had no test); gate working correctly, not a malfunction
+- [ ] fix (health 2026-11-30): run-2026-11-28_020001 — shipped 0/1, cycle 1 build phase exited 0 but produced no artifact (increment_built -> STALE), treated as failed
+- [ ] fix (health 2026-11-30): run-2026-11-28_020001 phase 'cycle 1/1: build' — exited 0 but produced no artifact (increment_built -> STALE), treated as failed
 
 ## Stranded work (unshipped branches)
 Appended by `.pipeline/run.sh` when a failed cycle's claim names an item
